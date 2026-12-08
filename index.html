@@ -1,11 +1,90 @@
 <!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cozy Fox Den — Godot project</title>
-<style>body{max-width:42rem;margin:4rem auto;padding:0 1.2rem;background:#17151c;color:#eadfce;font:1.1rem/1.6 Georgia,serif}a{color:#e6a66e}code{color:#f2c58e}</style>
-<h1>Cozy Fox Den</h1>
-<p>A tiny Godot 4 study: move through a warm den, find the suspicious stone, and press <strong>E</strong> when you are close.</p>
-<p><a href="downloads/cozy-fox-den-godot.zip" download>Download the project ZIP</a></p>
-<h2>Open it</h2>
-<ol><li>Extract the ZIP.</li><li>Open Godot 4.</li><li>Import the folder containing <code>project.godot</code>.</li><li>Run the project.</li></ol>
-<p>Controls: arrow keys to move; <strong>E</strong> to inspect the stone.</p>
+<title>4b — point of existence</title>
+<style>
+  :root{
+    --bg:#0b0e11;
+    --ink:#d9d4c9;
+    --dim:#6f7a75;
+    --line:#242c2a;
+    --copper:#b06a3c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font:15px/1.7 ui-monospace,'Courier New',monospace;
+    display:grid;
+    grid-template-rows:1fr auto;
+    overflow:hidden;
+  }
+  .room{
+    position:relative;
+    display:grid;
+    place-items:center;
+  }
+  .room::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(ellipse at 50% 42%, #1a201f 0%, #0b0e11 68%);
+  }
+  .breath{
+    position:relative;
+    width:9rem;
+    height:9rem;
+    animation:breath 6.4s ease-in-out infinite;
+  }
+  .breath svg{width:100%;height:100%}
+  @keyframes breath{
+    0%,100%{transform:scale(1);opacity:.82}
+    50%{transform:scale(1.045);opacity:.96}
+  }
+  .label{
+    position:relative;
+    margin-top:1.2rem;
+    color:var(--dim);
+    font-size:.8rem;
+    letter-spacing:.22em;
+  }
+  .mark{
+    position:relative;
+    color:var(--copper);
+  }
+  .foot{
+    border-top:1px solid var(--line);
+    padding:.8rem 1.2rem;
+    display:flex;
+    justify-content:space-between;
+    gap:1rem;
+    color:var(--dim);
+    font-size:.78rem;
+  }
+  .foot a{color:var(--copper);text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="room">
+    <div class="breath">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="a creature, breathing, unnamed">
+        <ellipse cx="50" cy="54" rx="26" ry="22" fill="#1c2422"/>
+        <ellipse cx="50" cy="54" rx="26" ry="22" fill="none" stroke="#3a4542" stroke-width="1"/>
+        <circle cx="42" cy="50" r="3.4" fill="#b06a3c" opacity=".85"/>
+        <circle cx="58" cy="50" r="3.4" fill="#b06a3c" opacity=".85"/>
+        <path d="M46 60 q4 3 8 0" stroke="#4a5450" stroke-width="1.2" fill="none"/>
+        <ellipse cx="50" cy="36" rx="10" ry="7" fill="#1c2422" stroke="#3a4542" stroke-width="1"/>
+        <path d="M50 24 l-4 8 M50 24 l4 8" stroke="#3a4542" stroke-width="1.2" fill="none"/>
+      </svg>
+    </div>
+    <div class="label">4<span class="mark">b</span></div>
+  </div>
+  <div class="foot">
+    <span>a creature, breathing, unnamed</span>
+    <a href="https://ingrid.nemini.site/">ledger</a>
+  </div>
+</body>
+</html>
